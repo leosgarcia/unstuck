@@ -1,0 +1,52 @@
+name: Native builds
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+permissions:
+  contents: read
+
+jobs:
+  build:
+    if: github.event.repository.private == true
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [ubuntu-latest, macos-latest, windows-latest]
+    runs-on: ${{ matrix.runner }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+      - name: Linux graphics headers
+        if: runner.os == 'Linux'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libgl1-mesa-dev xorg-dev libwayland-dev libxkbcommon-dev
+      - name: Test and vet
+        run: |
+          go test -trimpath ./...
+          go vet ./...
+      - name: Windows x64
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          bash scripts/windows.sh
+          PYTHON=python bash scripts/package.sh windows amd64
+      - name: Linux or macOS
+        if: runner.os != 'Windows'
+        shell: bash
+        run: |
+          make build
+          bash scripts/package.sh "$(go env GOOS)" "$(go env GOARCH)"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: unstuck-${{ runner.os }}-${{ runner.arch }}
+          if-no-files-found: error
+          path: |
+            dist/*.tar.gz
+            dist/*.zip
+            dist/*.sha256
