@@ -15,8 +15,10 @@ type Text map[string]string
 
 func Detect() string {
 	s, _ := locale.GetLocale()
+	tag, _, _ := strings.Cut(strings.ReplaceAll(s, "_", "-"), ".")
+	base, _, _ := strings.Cut(tag, "-")
 	for _, code := range Codes {
-		if strings.EqualFold(strings.Split(strings.ReplaceAll(strings.Split(s, ".")[0], "_", "-"), "-")[0], code[:2]) {
+		if strings.EqualFold(base, strings.Split(code, "-")[0]) {
 			return code
 		}
 	}

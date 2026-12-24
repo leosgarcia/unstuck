@@ -56,7 +56,7 @@ func libraries(root string) ([]string, error) {
 			v = field(obj, "path")
 		}
 		p, _ := v.(string)
-		p = strings.ReplaceAll(p, `\\`, `\`)
+
 		if filepath.IsAbs(p) {
 			paths = append(paths, p)
 		}
@@ -149,6 +149,14 @@ func Find(clients []platform.Client, manual string) ([]Install, string) {
 				continue
 			}
 			if info, e := os.Stat(p); e == nil && info.IsDir() {
+				apps := filepath.Dir(filepath.Dir(filepath.Dir(filepath.Dir(p))))
+				manifest, err := read(filepath.Join(apps, "appmanifest_570.acf"), "AppState")
+				if err == nil && field(manifest, "appid") != "570" {
+					return nil, "noGame"
+				}
+				if os.IsPermission(err) {
+					return nil, "denied"
+				}
 				if len(active) > 1 {
 					return nil, "ambiguous"
 				}

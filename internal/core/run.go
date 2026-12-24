@@ -15,6 +15,7 @@ import (
 const Version = "Unstuck 1.0.0 · Leonardo Garcia · github.com/leosgarcia · MIT"
 
 type Runtime interface {
+	Available(platform.Client) error
 	State() (bool, bool, error)
 	Launch(platform.Client, bool) error
 	Force() error
@@ -123,6 +124,12 @@ func (r Runner) Run(action string) int {
 		r.event("missing", "")
 	}
 	if inst.Client.Program == "" {
+		return r.end("noSteam", 2)
+	}
+	if err := r.System.Available(inst.Client); err != nil {
+		if errors.Is(err, os.ErrPermission) {
+			return r.failure(err, "denied")
+		}
 		return r.end("noSteam", 2)
 	}
 	running, code := r.ready()

@@ -44,13 +44,8 @@ func Inspect(dir string) (Status, error) {
 	return s, nil
 }
 func move(dir, from, to string) error {
-	dst := filepath.Join(dir, to)
-	if _, err := os.Lstat(dst); err == nil {
-		return os.ErrExist
-	} else if !os.IsNotExist(err) {
-		return err
-	}
-	return os.Rename(filepath.Join(dir, from), dst)
+	// Let the filesystem reject collisions atomically, including during rollback.
+	return moveExclusive(filepath.Join(dir, from), filepath.Join(dir, to))
 }
 
 // Apply preserves a replacement before restoring the previously selected backup.

@@ -44,6 +44,10 @@ func Clients() []Client {
 
 type System struct{}
 
+func (System) Available(c Client) error {
+	_, err := exec.LookPath(c.Program)
+	return err
+}
 func (System) Launch(c Client, shutdown bool) error {
 	args := append([]string{}, c.Args...)
 	if shutdown {

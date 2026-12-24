@@ -113,3 +113,5 @@ func TestExplicitConsent(t *testing.T) {
 	}
 	content(t, f.file, "old")
 }
+
+func (*fake) Available(platform.Client) error { return nil }

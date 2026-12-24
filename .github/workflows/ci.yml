@@ -29,18 +29,20 @@ jobs:
       - name: Test and vet
         run: |
           go test -trimpath ./...
-          go vet ./...
+          go vet -trimpath ./...
       - name: Windows x64
         if: runner.os == 'Windows'
         shell: bash
         run: |
           bash scripts/windows.sh
+          ./dist/unstuck.exe --version
           PYTHON=python bash scripts/package.sh windows amd64
       - name: Linux or macOS
         if: runner.os != 'Windows'
         shell: bash
         run: |
           make build
+          ./dist/unstuck --version
           bash scripts/package.sh "$(go env GOOS)" "$(go env GOARCH)"
       - uses: actions/upload-artifact@v4
         with:

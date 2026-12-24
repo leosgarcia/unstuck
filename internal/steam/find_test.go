@@ -40,4 +40,7 @@ func TestLibraries(t *testing.T) {
 	if items, k := Find(clients, ""); k != "" || items[0].Dir != filepath.Join(outside, Game) {
 		t.Fatal(items, k)
 	}
+	if _, k := Find(clients, root); k != "noGame" {
+		t.Fatal("manual path bypassed manifest", k)
+	}
 }
