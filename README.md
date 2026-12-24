@@ -118,3 +118,8 @@ successful main branch run while the first release is pending. Only a separately
 Original Unstuck icon. [Noto Sans SC](assets/fonts/OFL.txt) under SIL OFL 1.1.
 See [third-party notices](THIRD_PARTY.txt).
 Independent project, not affiliated with or endorsed by Valve.
+
+---
+<div align="center">
+  <a href="https://buymeacoffee.com/leosgarcia" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+</div>

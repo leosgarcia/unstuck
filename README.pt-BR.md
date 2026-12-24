@@ -113,3 +113,8 @@ Somente o envio separado da tag v1.0.0 aciona a release.
 Ícone original. [Noto Sans SC](assets/fonts/OFL.txt) sob SIL OFL 1.1.
 [Licenças de terceiros](THIRD_PARTY.txt). Projeto independente, sem vínculo
 ou endosso da Valve.
+
+---
+<div align="center">
+  <a href="https://buymeacoffee.com/leosgarcia" target="_blank"><img src="https://cdn.buymeacoffee.com/buttons/v2/default-yellow.png" alt="Buy Me A Coffee" style="height: 60px !important;width: 217px !important;" ></a>
+</div>
