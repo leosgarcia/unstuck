@@ -33,7 +33,7 @@
   "restored": "Backup ripristinato",
   "waiting": "Attesa di steam.inf fino a 90 secondi…",
   "recreated": "steam.inf rilevato di nuovo. Verifica l’aggiornamento su Steam.",
-  "pending": "In sospeso. Controlla l’aggiornamento su Steam. Se bloccato, verifica l’integrità dei file. Puoi ripristinare dopo.",
+  "pending": "Steam non ha ancora ricreato steam.inf. Controlla i download. Se l’aggiornamento è bloccato, verifica l’integrità dei file di gioco. Puoi ripristinare il backup più tardi.",
   "offer": "Chiudere Steam e ripristinare ora?",
   "yes": "Sì",
   "no": "No",
@@ -47,5 +47,7 @@
   "dry": "Simula modifiche",
   "language": "Lingua",
   "close": "Chiudi",
-  "activity": "Attività"
+  "activity": "Attività",
+  "keepWaiting": "Continua ad attendere",
+  "finish": "Fine"
 }

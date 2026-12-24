@@ -6,7 +6,7 @@ Steam library. Inject a fake core.Runtime for process control.
 
 Run `gofmt` on edited Go files, `go test ./...`, `go vet ./...` and `make build`.
 Describe the platform and distinguish simulated from live observations. Submit
-changes in a branch of the private repository. Redact usernames and paths.
+a pull request from a feature branch. Redact usernames and paths.
 
 ## Adding a language
 

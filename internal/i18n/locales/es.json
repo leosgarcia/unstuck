@@ -33,7 +33,7 @@
   "restored": "Copia restaurada",
   "waiting": "Esperando hasta 90 segundos por steam.inf…",
   "recreated": "steam.inf detectado de nuevo. Revisa la actualización en Steam.",
-  "pending": "Pendiente. Revisa la actualización en Steam. Si sigue bloqueada, verifica la integridad de los archivos. Puedes restaurar después.",
+  "pending": "Steam aún no ha recreado steam.inf. Revisa Descargas. Si la actualización sigue bloqueada, verifica la integridad de los archivos. Puedes restaurar la copia después.",
   "offer": "¿Cerrar Steam y restaurar ahora?",
   "yes": "Sí",
   "no": "No",
@@ -47,5 +47,7 @@
   "dry": "Simular cambios",
   "language": "Idioma",
   "close": "Cerrar",
-  "activity": "Actividad"
+  "activity": "Actividad",
+  "keepWaiting": "Seguir esperando",
+  "finish": "Finalizar"
 }

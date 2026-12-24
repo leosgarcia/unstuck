@@ -19,6 +19,18 @@ type Install struct {
 
 const Game = "steamapps/common/dota 2 beta/game/dota"
 
+// Library returns a reusable selection, even for a custom manifest folder.
+func (i Install) Library() string {
+	root := filepath.Clean(i.Dir)
+	for range strings.Split(Game, "/") {
+		root = filepath.Dir(root)
+	}
+	if same(filepath.Join(root, Game), i.Dir) {
+		return root
+	}
+	return i.Dir
+}
+
 func field(m map[string]any, key string) any {
 	for k, v := range m {
 		if strings.EqualFold(k, key) {

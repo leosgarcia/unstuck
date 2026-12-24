@@ -30,7 +30,10 @@ SmartScreen, confira a origem e o hash antes de decidir executar.
    Confira o backup escolhido e o arquivo recuperado. Se já havia um novo
    steam.inf, ele vira outro backup. Restaurar pode desfazer a correção.
 6. Abra `.\unstuck-gui.exe`. Confira Status, Sobre, russo e chinês. Volte a
-   pt-BR e repita Corrigir e Restaurar. Anote mensagens, cortes de texto e tempos.
+   pt-BR e confira a biblioteca preenchida, os ícones e a quebra de palavras.
+   Repita Corrigir e Restaurar. Se a contagem chegar a zero, teste Continuar
+   aguardando e confirme que a Steam não reinicia nem surge outro backup.
+   Concluir deve manter o backup disponível. Anote mensagens e tempos.
 
 Após cada comando, consulte `$LASTEXITCODE`. Em caso de problema, envie a etapa,
 o código e o arquivo `%APPDATA%\Unstuck\unstuck.log` após revisá-lo. O log

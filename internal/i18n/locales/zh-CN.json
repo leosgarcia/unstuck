@@ -33,7 +33,7 @@
   "restored": "备份已还原",
   "waiting": "正在等待 steam.inf，最多 90 秒…",
   "recreated": "再次检测到 steam.inf。请在 Steam 中检查更新。",
-  "pending": "仍在等待。请检查 Steam 更新。如仍卡住，请验证游戏文件完整性。稍后可还原。",
+  "pending": "Steam 尚未重新创建 steam.inf。请查看 Steam 下载。如果更新仍然卡住，请验证游戏文件的完整性。稍后仍可还原备份。",
   "offer": "现在关闭 Steam 并还原备份？",
   "yes": "是",
   "no": "否",
@@ -47,5 +47,7 @@
   "dry": "预览更改",
   "language": "语言",
   "close": "关闭",
-  "activity": "活动记录"
+  "activity": "活动记录",
+  "keepWaiting": "继续等待",
+  "finish": "完成"
 }

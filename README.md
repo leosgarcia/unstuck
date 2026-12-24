@@ -11,8 +11,9 @@ cannot diagnose download speed or guarantee an update.
 ![Unstuck status on Linux with a temporary library](docs/screenshots/en_US.png)
 
 Actual application window captured on Linux with Xvfb and a **simulated**
-Steam library. Desktop interaction and real Steam behavior require separate
-validation. The original manual workaround was reported working on Windows.
+Steam library. A Windows test with Steam confirmed backup and restoration.
+No update was pending during that test, so recovery from a stalled update
+remains unverified. The latest interface has been exercised on Linux with Xvfb.
 
 ## Run
 
@@ -31,6 +32,12 @@ Close Dota 2 and save other work. Open the GUI, review the detected game file
 and choose **Fix**. Paste a library or game folder into the path field and
 press **Status** to select a specific installation. **Restore** takes the latest
 backup, preserving any current steam.inf as another backup.
+
+The path field fills in when a single installation is detected. The activity
+panel uses icons and colors to distinguish success, warnings and errors.
+After the 90-second countdown, **Keep waiting** monitors the file for another
+90 seconds without restarting Steam. **Done** ends monitoring and keeps the
+backup. **Restore** asks for confirmation before closing Steam.
 
 ```sh
 unstuck status
@@ -101,8 +108,9 @@ CC=x86_64-w64-mingw32-gcc WINDRES=x86_64-w64-mingw32-windres make windows
 
 For native Windows use Git Bash with GCC and windres on PATH, then run
 `bash scripts/windows.sh` and `PYTHON=python bash scripts/package.sh windows amd64`.
-Artifacts go to dist/. Private GitHub Actions builds test each native platform
-on main. Only a separately pushed v1.0.0 tag triggers the release workflow.
+Artifacts go to dist/. [GitHub Actions](https://github.com/leosgarcia/unstuck/actions/workflows/ci.yml)
+tests and builds each platform on native runners. Download the artifacts from a
+successful main branch run while the first release is pending. Only a separately pushed v1.0.0 tag triggers the release workflow.
 
 ## Credits
 

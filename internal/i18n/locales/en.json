@@ -33,7 +33,7 @@
   "restored": "Backup restored",
   "waiting": "Waiting up to 90 seconds for steam.inf…",
   "recreated": "steam.inf detected again. Check the update in Steam.",
-  "pending": "Still pending. Check the update in Steam. If stuck, verify game file integrity. You can restore later.",
+  "pending": "Steam has not recreated steam.inf yet. Check Downloads in Steam. If the update is stuck, verify the integrity of the game files. You can restore the backup later.",
   "offer": "Close Steam and restore the backup now?",
   "yes": "Yes",
   "no": "No",
@@ -47,5 +47,7 @@
   "dry": "Preview changes",
   "language": "Language",
   "close": "Close",
-  "activity": "Activity"
+  "activity": "Activity",
+  "keepWaiting": "Keep waiting",
+  "finish": "Done"
 }

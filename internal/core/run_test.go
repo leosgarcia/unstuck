@@ -115,3 +115,52 @@ func TestExplicitConsent(t *testing.T) {
 }
 
 func (*fake) Available(platform.Client) error { return nil }
+
+func TestWaitAgainDoesNotRepeatRepair(t *testing.T) {
+	r, f := setup(t)
+	var choices int
+	var ticks []int
+	r.Countdown = func(n int) { ticks = append(ticks, n) }
+	r.OnPending = func() PendingChoice {
+		choices++
+		if choices == 1 {
+			return ContinueWaiting
+		}
+		return Finish
+	}
+	if result := r.Run("fix"); result != 6 || choices != 2 || f.waits != 180 || len(f.calls) != 2 {
+		t.Fatal(result, choices, f)
+	}
+	if len(ticks) != 182 || ticks[0] != 90 || ticks[90] != 0 || ticks[91] != 90 || ticks[181] != 0 {
+		t.Fatal(ticks)
+	}
+	dir := filepath.Dir(f.file)
+	s, err := backup.Inspect(dir)
+	if err != nil || s.Present {
+		t.Fatal(s, err)
+	}
+	content(t, filepath.Join(dir, s.Latest), "old")
+}
+func TestLateFile(t *testing.T) {
+	r, f := setup(t)
+	r.OnPending = func() PendingChoice {
+		if err := os.WriteFile(f.file, []byte("late"), 0600); err != nil {
+			t.Fatal(err)
+		}
+		return ContinueWaiting
+	}
+	if code := r.Run("fix"); code != 0 || f.waits != 90 || len(f.calls) != 2 {
+		t.Fatal(code, f)
+	}
+	content(t, f.file, "late")
+}
+func TestPendingRestoreConfirms(t *testing.T) {
+	r, f := setup(t)
+	r.OnPending = func() PendingChoice { return RestoreBackup }
+	asked := false
+	r.Ask = func(k string) bool { asked = k == "confirm"; return asked }
+	if code := r.Run("fix"); code != 0 || !asked {
+		t.Fatal(code, asked)
+	}
+	content(t, f.file, "old")
+}

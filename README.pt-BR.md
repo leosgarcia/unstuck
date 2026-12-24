@@ -10,8 +10,10 @@ O procedimento não garante que o download termine ou fique mais rápido.
 ![Janela do Unstuck com biblioteca temporária no Linux](docs/screenshots/pt_BR.png)
 
 Captura da aplicação executada no Linux com Xvfb e **biblioteca simulada**.
-A interação em desktop e o funcionamento com a Steam real ainda precisam de
-validação. O procedimento manual original foi validado pelo autor no Windows.
+Um teste no Windows com a Steam confirmou o backup e a restauração.
+Como não havia atualização pendente, a eficácia do aplicativo em uma atualização
+travada ainda precisa de validação. A interface mais recente foi exercitada no
+Linux com Xvfb.
 
 ## Como usar
 
@@ -25,6 +27,12 @@ Feche o Dota 2 e salve outros trabalhos. Abra `unstuck-gui.exe` no Windows ou
 Para escolher uma instalação, cole a pasta da biblioteca ou do jogo e clique
 em **Status**. **Restaurar** recupera o último backup e guarda o steam.inf
 atual em outro backup, se houver.
+
+Com uma única instalação detectada, o campo é preenchido automaticamente.
+O painel de atividade usa ícones e cores para diferenciar sucessos, avisos e
+erros. Ao fim da contagem de 90 segundos, **Continuar aguardando** monitora
+o arquivo por mais 90 segundos sem reiniciar a Steam. **Concluir** encerra a
+espera e mantém o backup. **Restaurar** pede confirmação antes de fechar a Steam.
 
 ```powershell
 .\unstuck.exe status
@@ -94,7 +102,9 @@ CC=x86_64-w64-mingw32-gcc WINDRES=x86_64-w64-mingw32-windres make windows
 
 No Windows, use Git Bash com GCC e windres no PATH. Execute
 `bash scripts/windows.sh` e `PYTHON=python bash scripts/package.sh windows amd64`.
-Os pacotes ficam em dist/. A main gera artefatos privados no GitHub Actions.
+Os pacotes ficam em dist/. O [GitHub Actions](https://github.com/leosgarcia/unstuck/actions/workflows/ci.yml)
+testa e compila cada plataforma em um runner nativo. Até a primeira release,
+baixe os artefatos de uma execução bem-sucedida da main.
 Somente o envio separado da tag v1.0.0 aciona a release.
 
 ## Créditos

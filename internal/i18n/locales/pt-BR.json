@@ -33,7 +33,7 @@
   "restored": "Backup restaurado",
   "waiting": "Aguardando até 90 segundos pelo steam.inf…",
   "recreated": "steam.inf reapareceu. Confira a atualização na Steam.",
-  "pending": "Ainda pendente. Confira a atualização na Steam. Se continuar travada, verifique a integridade dos arquivos. Você pode restaurar depois.",
+  "pending": "A Steam ainda não recriou o steam.inf. Confira a atualização em Downloads. Se continuar travada, verifique a integridade dos arquivos do jogo. Você pode restaurar o backup depois.",
   "offer": "Fechar a Steam e restaurar o backup agora?",
   "yes": "Sim",
   "no": "Não",
@@ -47,5 +47,7 @@
   "dry": "Simular alterações",
   "language": "Idioma",
   "close": "Fechar",
-  "activity": "Atividade"
+  "activity": "Atividade",
+  "keepWaiting": "Continuar aguardando",
+  "finish": "Concluir"
 }

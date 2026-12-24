@@ -37,7 +37,7 @@ func TestLibraries(t *testing.T) {
 	if e = os.WriteFile(filepath.Join(root, "steamapps/appmanifest_570.acf"), []byte(`"AppState" { "appid" "42" }`), 0600); e != nil {
 		t.Fatal(e)
 	}
-	if items, k := Find(clients, ""); k != "" || items[0].Dir != filepath.Join(outside, Game) {
+	if items, k := Find(clients, ""); k != "" || items[0].Library() != outside || items[0].Dir != filepath.Join(outside, Game) {
 		t.Fatal(items, k)
 	}
 	if _, k := Find(clients, root); k != "noGame" {

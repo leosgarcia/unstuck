@@ -15,6 +15,10 @@ func windowsClients() []Client {
 	var out []Client
 	add := func(path string) {
 		if filepath.IsAbs(path) {
+			path = filepath.Clean(path)
+			if len(filepath.VolumeName(path)) == 2 {
+				path = strings.ToUpper(path[:1]) + path[1:]
+			}
 			out = append(out, Client{path, filepath.Join(path, "steam.exe"), nil})
 		}
 	}

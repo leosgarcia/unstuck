@@ -1,4 +1,4 @@
-name: Private release
+name: Release
 on:
   push:
     tags: ['v1.0.0']
@@ -6,11 +6,9 @@ permissions:
   contents: read
 jobs:
   verify:
-    if: github.event.repository.private == true
     uses: ./.github/workflows/ci.yml
   release:
     needs: verify
-    if: github.event.repository.private == true
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -19,11 +17,10 @@ jobs:
         with:
           merge-multiple: true
           path: packages
-      - name: Check archives and create private release
+      - name: Check archives and create release
         working-directory: packages
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           sha256sum -c *.sha256
-          test "$(gh api repos/$GITHUB_REPOSITORY --jq .private)" = true
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes ./*

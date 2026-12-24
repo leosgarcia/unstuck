@@ -21,14 +21,25 @@ type Runtime interface {
 	Force() error
 	Wait()
 }
+type PendingChoice int
+
+const (
+	Finish PendingChoice = iota
+	ContinueWaiting
+	RestoreBackup
+)
+
 type Runner struct {
-	System   Runtime
-	Clients  []platform.Client
-	Path     string
-	Dry, Yes bool
-	Emit     func(key, value string)
-	Ask      func(key string) bool
-	Log      *os.File
+	Detected  func(string)
+	Countdown func(int)
+	OnPending func() PendingChoice
+	System    Runtime
+	Clients   []platform.Client
+	Path      string
+	Dry, Yes  bool
+	Emit      func(key, value string)
+	Ask       func(key string) bool
+	Log       *os.File
 }
 
 func OpenLog() (*os.File, error) {
@@ -100,7 +111,7 @@ func (r Runner) Run(action string) int {
 	items, issue := steam.Find(r.Clients, r.Path)
 	for _, i := range items {
 		if i.Client.Root != "" {
-			r.event("client", i.Client.Root)
+			r.event("client", filepath.Clean(i.Client.Root))
 		}
 		r.event("location", filepath.Join(i.Dir, backup.File))
 	}
@@ -111,6 +122,9 @@ func (r Runner) Run(action string) int {
 		return r.end(issue, 2)
 	}
 	inst := items[0]
+	if r.Detected != nil && r.Path == "" {
+		r.Detected(inst.Library())
+	}
 	s, e := backup.Inspect(inst.Dir)
 	if e != nil {
 		return r.failure(e, "fileError")
@@ -200,6 +214,14 @@ func (r Runner) Run(action string) int {
 	if saved != "" {
 		r.event("saved", saved)
 	}
+	if applyErr == nil && restore {
+		info, err := os.Lstat(filepath.Join(inst.Dir, backup.File))
+		if err != nil {
+			applyErr = err
+		} else if !info.Mode().IsRegular() {
+			applyErr = os.ErrInvalid
+		}
+	}
 	if applyErr != nil {
 		r.failure(applyErr, "fileError")
 	}
@@ -215,24 +237,45 @@ func (r Runner) Run(action string) int {
 	if restore {
 		return r.end("restored", 0)
 	}
-	r.event("waiting", "")
-	for i := 0; i <= 90; i++ {
-		info, e := os.Lstat(filepath.Join(inst.Dir, backup.File))
-		if e == nil && info.Mode().IsRegular() && info.Size() > 0 {
-			return r.end("recreated", 0)
+	return r.waitForFile(inst.Dir)
+}
+
+func (r Runner) waitForFile(dir string) int {
+	for {
+		r.event("waiting", "")
+		for i := 0; i <= 90; i++ {
+			info, e := os.Lstat(filepath.Join(dir, backup.File))
+			if e == nil && info.Mode().IsRegular() && info.Size() > 0 {
+				return r.end("recreated", 0)
+			}
+			if e != nil && !os.IsNotExist(e) {
+				return r.failure(e, "fileError")
+			}
+			if r.Countdown != nil {
+				r.Countdown(90 - i)
+			}
+			if i < 90 {
+				r.System.Wait()
+			}
 		}
-		if e != nil && !os.IsNotExist(e) {
-			return r.failure(e, "fileError")
+		r.event("pending", "")
+		if r.OnPending != nil {
+			switch r.OnPending() {
+			case ContinueWaiting:
+				continue
+			case RestoreBackup:
+				r.Yes = false
+				r.Path = dir
+				return r.Run("restore")
+			default:
+				return 6
+			}
 		}
-		if i < 90 {
-			r.System.Wait()
+		if r.Ask("offer") {
+			r.Yes = true
+			r.Path = dir
+			return r.Run("restore")
 		}
+		return 6
 	}
-	r.event("pending", "")
-	if r.Ask("offer") {
-		r.Yes = true
-		r.Path = inst.Dir
-		return r.Run("restore")
-	}
-	return 6
 }
